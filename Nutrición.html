@@ -1,0 +1,154 @@
+<html>
+	<head>
+	<title>Nutrición</title>
+	</head>
+	<body bgcolor="#FFFFFF">
+		
+		<img src="Imagenes-nutrición/redes.jpg" width=100%><br>
+        <img src="Imagenes-nutrición/titulo.jpg" width=100%> 
+		<br>
+		<font color="#FFE4C4" size=5> <b>Servicios </b></font>
+        <font color="grey">
+        <ul>
+            <li>Control de peso</li>
+            <li>Prevención y tratamiento de enfermedades crónicas</li>
+        </ul>
+		<br>
+        Todas nuestras consultas incluyen análisis de composición corporal InBody, evaluación clínica nutricional, plan de alimentación individualizado, lista de productos recomendados, recomendaciones generales (ejercicio, estilo de vida, suplementación en caso necesario) y asesoría via Whatsapp.
+        <br>
+        *Todos nuestros paquetes tienen una vigencia de 6 meses a partir de la primera consulta
+        </font><br><br><br>
+		<form> 
+		<table  width="100%">
+		  <tr bgcolor="#FFE4C4"  align="center">
+                <td ><font size="4" color="FFFFFF"><b>Consulta online o presencial</b></font></td>
+                <td ><font size="4" color="FFFFFF"><b>Otros Servicios</b></font></td>
+                <td ><font size="4" color="FFFFFF"><b>Preparación</b></font></td>       
+          </tr>    
+          <tr>
+            <td>
+		        <input type="radio" name="consulta" id="Primeraconsulta" value="Primeraconsulta"><font color="grey">Primera Consulta $850 MXN<br>
+				<input type="radio" name="consulta" id="Seguimiento" value="Seguimiento">Seguimiento  $700 MXN<br>
+				<input type="radio" name="consulta" id="Paq3consultas" value="Paq3consultas">Paquete de 3 Consultas  $2,000 MXN<br>
+				<input type="radio" name="consulta" id="Paquetepareja" value="Paquetepareja">Paquete  pareja  $5,000 MXN<br>
+                </font>
+            </td>
+            <td>
+              
+			  <select id="otrosServicios">
+				<option value="200"><font color="grey">Análisis de Composición corporal Sin consulta +  $200</font></option>
+				<option value="1000"><font color="grey">Análisis de Composición corporal con consulta +  $1000</font></option>
+			  </select>
+                
+			</td>
+			<td>
+			   <font color="grey">
+		        <input type="checkbox" name="Preparación" id="Recetas" value="Recetas">Recetas $1,000<br>
+				<input type="checkbox" name="Preparación" id="Ejercicios" value="Ejercicios">Ejercicios  $1,000 <br>
+				<input type="checkbox" name="Preparación" id="Revistasemanal" value="Revistasemanal">Revista semanal $150<br>
+                </font>
+			</td>
+		</tr>	
+      </table>
+      <table>
+		<tr align="center">
+          <img src="Imagenes-nutrición/direccion.jpg" width=100%>   
+        </tr>
+      </table>
+      <table  width="70%" align="center">
+          <tr bgcolor="#FFE4C4"  align="center">
+              <th><font color ="white" size="3">AGENDA TU CITA</font><br></th>
+              <th bgcolor="#FFE4C4"><font size="3" color="white" >TIPO DE PAGO</font><br></th>
+              <th bgcolor="#FFE4C4"><font size="3"color="white">REQUIERE FACTURA?(si o no) </font><br></th>
+          </tr>
+          <tr>
+            <td>
+				Nombre<input type="text" size="25"><br>
+			    Domicilio<input type="text" size="25"><br>
+		   </td>
+           <td>
+			  <select name="Pago" id="tipoPago">
+				<option>Efectivo  +0%</option>
+				<option>Tarjeta de Credito o Debito +6%</option>
+				<option>Transferencia Electronica + 3%</option>
+			   </select>
+			</td>	  
+            <td>
+			   <input type="text" name="FAC" size="15"> 
+			</td>
+          </tr>			
+		</table>	
+        <hr color="black">
+
+<div>
+    <button type="button" onclick="calcular()">Calcular Precio</button>
+    <label>Total: 
+        <input type="number" name="total" id="total" readonly>
+    </label>
+	<button type="button" onclick="agradecer()">Gracias</button>
+</div>
+
+	   </form>
+
+	<script>
+
+        function calcular(){
+            let total = 0;
+
+   // CONSULTA 
+    if(document.getElementById("Primeraconsulta").checked){
+        total = total + 850;
+    }
+    if(document.getElementById("Seguimiento").checked){
+        total = total + 700;
+    }
+    if(document.getElementById("Paq3consultas").checked){
+        total = total + 2000;
+    }
+    if(document.getElementById("Paquetepareja").checked){
+        total = total + 5000;
+    }
+
+        // OTROS SERVICIOS 
+    let otros = document.getElementById("otrosServicios").value;
+  if(otros === "") otros = 0;
+  total = total + Number(otros);
+
+    // PREPARACIÓN 
+
+    var recetas = document.getElementById("Recetas");
+    if(recetas && recetas.checked){
+        total += 1000;
+    }
+    var ejercicios = document.getElementById("Ejercicios");
+    if(ejercicios && ejercicios.checked){
+        total += 1000;
+    }
+    // duplicado de ejercicios eliminado
+    
+    var revistasemanal = document.getElementById("Revistasemanal");
+    if(revistasemanal && revistasemanal.checked){
+        total += 150;
+    }
+
+            // Mostrar total
+            document.getElementById('total').value = total;
+   
+			// PORCENTAJE
+var pago = document.getElementById("pago").value; 
+
+var porcentaje = Number(pago); 
+
+var fact = document.getElementById("FAC").value;
+if (fact == "si") {
+total = total + (total * 0.16);
+
+
+total = total + (total * porcentaje / 100);
+}
+		}
+    </script>
+
+
+	</body>
+</html>
